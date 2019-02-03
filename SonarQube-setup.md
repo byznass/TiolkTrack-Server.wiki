@@ -1,6 +1,7 @@
 * Configure backup
   1. `wget https://raw.githubusercontent.com/byznass/TiolkTrack/master/scripts/sonarqubeBackup.sh`
   2. edit the script by adding values to variables
+  3. `chmod +x sonarqubeBackup.sh`
   3. `sudo cp sonarqubeBackup.sh /etc/cron.daily/sonarqubeBackup`
 
 * PostgreSQL installation (docker)
