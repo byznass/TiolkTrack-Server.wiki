@@ -1,7 +1,7 @@
 * Configure backup
   1. `wget https://raw.githubusercontent.com/byznass/TiolkTrack/master/scripts/sonarqubeBackup.sh`
   2. edit the script by adding values to variables
-  3. `cp sonarqubeBackup.sh /etc/cron.daily/sonarqubeBackup`
+  3. `sudo cp sonarqubeBackup.sh /etc/cron.daily/sonarqubeBackup`
 
 * PostgreSQL installation (docker)
   1. `sudo docker run --name postgres-byznass -e POSTGRES_PASSWORD=POSTGRES_PASSWORD -p 5432:5432 -d postgres`
