@@ -19,15 +19,15 @@
 
 * SonarQube installation (docker)
   1. Make sure not to connect to `localhost` (not known reason yet!!!!) but use `internal ip` instead.
-  2. `sudo docker run -d --name sonarqube-byznass \
-    -p 9000:9000 \
-    -e sonar.jdbc.username=sonar \
-    -e sonar.jdbc.password={sonar_pass} \
-    -e sonar.jdbc.url=jdbc:postgresql://{internal_ip}/sonar \
-    -v {sonarQubeDataFolder}/TiolkTrack/sonarqube-byznass/conf:/opt/sonarqube/conf \
-    -v {sonarQubeDataFolder}/TiolkTrack/sonarqube-byznass/data:/opt/sonarqube/data \
-    -v {sonarQubeDataFolder}/TiolkTrack/sonarqube-byznass/logs:/opt/sonarqube/logs \
-    -v {sonarQubeDataFolder}/TiolkTrack/sonarqube-byznass/extensions:/opt/sonarqube/extensions \
+  2. `sudo docker run -d --name sonarqube-byznass 
+    -p 9000:9000 
+    -e sonar.jdbc.username=sonar 
+    -e sonar.jdbc.password={sonar_pass} 
+    -e sonar.jdbc.url=jdbc:postgresql://{internal_ip}/sonar 
+    -v {sonarQubeDataFolder}/TiolkTrack/sonarqube-byznass/conf:/opt/sonarqube/conf 
+    -v {sonarQubeDataFolder}/TiolkTrack/sonarqube-byznass/data:/opt/sonarqube/data 
+    -v {sonarQubeDataFolder}/TiolkTrack/sonarqube-byznass/logs:/opt/sonarqube/logs 
+    -v {sonarQubeDataFolder}/TiolkTrack/sonarqube-byznass/extensions:/opt/sonarqube/extensions 
     sonarqube:6.7-community`
 * SonarQube configuration
     1. Generate a token for admin and add credentials to Jenkins (this will be used as sonar.login in gradle)
