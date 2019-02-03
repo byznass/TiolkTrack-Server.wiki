@@ -28,4 +28,10 @@
     -v {sonarQubeDataFolder}/TiolkTrack/sonarqube-byznass/data:/opt/sonarqube/data \
     -v {sonarQubeDataFolder}/TiolkTrack/sonarqube-byznass/logs:/opt/sonarqube/logs \
     -v {sonarQubeDataFolder}/TiolkTrack/sonarqube-byznass/extensions:/opt/sonarqube/extensions \
-    sonarqube`
+    sonarqube:6.7-community`
+* SonarQube configuration
+    1. Generate a token for admin and add credentials to Jenkins (this will be used as sonar.login in gradle)
+    2. Install github plugin:  
+        1. `sudo wget http://central.maven.org/maven2/org/sonarsource/github/sonar-github-plugin/1.4.2
+.1027/sonar-github-plugin-1.4.2.1027.jar`  
+        2. `sudo chown 999:docker sonar-github-plugin-1.4.2.1027.jar`
