@@ -16,4 +16,6 @@
 5. `sudo docker logs jenkinsci-byznass` and look for password
 
 ### RUN (every time)
-`sudo docker run -d --rm --name jenkinsci-byznass -u root -p 8080:8080 -p 50000:50000 -v {jenkinsDataFolder}/data:/var/jenkins_home -v /var/run/docker.sock:/var/run/docker.sock jenkinsci/byznass`
+`sudo docker run -d --name jenkinsci-byznass -u root -p 8080:8080 -p 50000:50000 -v {jenkinsDataFolder}/data:/var/jenkins_home -v /var/run/docker.sock:/var/run/docker.sock jenkinsci/byznass`
+
+`sudo docker container start jenkinsci-byznass`
