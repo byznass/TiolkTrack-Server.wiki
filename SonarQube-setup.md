@@ -1,3 +1,8 @@
+* Configure backup
+  1. `wget https://raw.githubusercontent.com/byznass/TiolkTrack/master/scripts/sonarqubeBackup.sh`
+  2. edit the script by adding values to variables
+  3. `cp sonarqubeBackup.sh /etc/cron.daily/sonarqubeBackup`
+
 * PostgreSQL installation (docker)
   1. `sudo docker run --name postgres-byznass -e POSTGRES_PASSWORD=POSTGRES_PASSWORD -p 5432:5432 -d postgres`
   2. Allow connections for docker interface (`ip a` command) by appending to `/var/lib/postgresql/data/pg_hba.conf` inside of container
@@ -11,12 +16,15 @@
      * Create user `sonar`  ---- `create user sonar with encrypted password 'sonar';`
      * Grant privileges on `sonar` database  `grant all privileges on database sonar to sonar;`
 
-
 * SonarQube installation (docker)
   1. Make sure not to connect to `localhost` (not known reason yet!!!!) but use `internal ip` instead.
   2. `sudo docker run -d --name sonarqube-byznass \
     -p 9000:9000 \
     -e sonar.jdbc.username=sonar \
-    -e sonar.jdbc.password=sonar \
-    -e sonar.jdbc.url=jdbc:postgresql://{INTERNAL_IP}/sonar \
+    -e sonar.jdbc.password={sonar_pass} \
+    -e sonar.jdbc.url=jdbc:postgresql://{internal_ip}/sonar \
+    -v {sonarQubeDataFolder}/TiolkTrack/sonarqube-byznass/conf:/opt/sonarqube/conf \
+    -v {sonarQubeDataFolder}/TiolkTrack/sonarqube-byznass/data:/opt/sonarqube/data \
+    -v {sonarQubeDataFolder}/TiolkTrack/sonarqube-byznass/logs:/opt/sonarqube/logs \
+    -v {sonarQubeDataFolder}/TiolkTrack/sonarqube-byznass/extensions:/opt/sonarqube/extensions \
     sonarqube`
