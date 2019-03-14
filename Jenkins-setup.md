@@ -1,4 +1,4 @@
 # Setup the Jenkins Server
 
-Watch tutorial of initial setup [here](https://youtu.be/BDWDoy3SWf8)
-Watch tutorial for connecting Jenkins with k8s here
+1. Setup Jenkins: [here](https://youtu.be/-_gW8su_WNg)
+1. Create Jenkins Multibranch Pipeline: [here](https://youtu.be/gv_SrMwwuCs)
