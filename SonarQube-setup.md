@@ -6,6 +6,7 @@
 
 * SonarQube configuration
     1. Generate a token for admin and add credentials to Jenkins (this will be used as sonar.login in gradle)
-    2. Install github plugin:  
+    2. Install github plugin:
+        2. `cd /opt/sonarqube/extensions/plugins`
         1. `sudo wget http://central.maven.org/maven2/org/sonarsource/github/sonar-github-plugin/1.4.2.1027/sonar-github-plugin-1.4.2.1027.jar`  
         2. `sudo chown 999:docker sonar-github-plugin-1.4.2.1027.jar`
